@@ -1,17 +1,46 @@
 Exceptions during loads in Glide are not logged by default, but Glide gives you two ways to view and/or respond to these exceptions.
 
 ## Debugging
-To simply view exceptions when they occur, you can turn on debug logging for Glide's [GenericRequest](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/request/GenericRequest.html) class that handles responses for all media loads. To do so, in the command line, run:
+To simply view exceptions when they occur, you can turn on debug logging for Glide's [`GenericRequest`](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/request/GenericRequest.html) class that handles responses for all media loads. To do so, in the command line, run:
 
-```adb shell setprop log.tag.GenericRequest DEBUG``` 
+```
+adb shell setprop log.tag.GenericRequest DEBUG
+```
+To include verbose request timing logs you can also pass in `VERBOSE` instead of `DEBUG`.
 
-To include verbose request timing logs you can also pass in ``VERBOSE`` instead of ``DEBUG``. To disable logging, run: 
+To disable logging, run: 
+```
+adb shell setprop log.tag.GenericRequest ERROR
+```
 
-```adb shell setprop log.tag.GenericRequest ERROR```
+## Debugging [workflow](https://docs.google.com/drawings/d/1KyOJkNd5Dlm8_awZpftzW7KtqgNR6GURvuF6RfB210g/edit?usp=sharing)
+To view how and when Glide's internal engine finds the resources you asked for, you can enable logging:
+```
+adb shell setprop log.tag.Engine VERBOSE
+adb shell setprop log.tag.EngineJob VERBOSE
+adb shell setprop log.tag.DecodeJob VERBOSE
+```
+Enabling this will help you find out why a certain resource is not being loaded from memory cache or why is a load downloading the data from the external Url again. This is also useful to learn which arguments need to match when trying to hit the disk caches. Enabling `DecodeJob` logging can also help finding out custom transformation/decoder/encoder related issues.
 
 ## RequestListener
-Although enabling debug logging is simple, it's only possible if you have access to the device. To integrate Glide with a pre-existing or more sophisticated error logging system, you can use the [RequestListener](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/request/RequestListener.html) class. [``onException()``](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/request/RequestListener.html#onException(java.lang.Exception, T, com.bumptech.glide.request.target.Target, boolean)) will be called when the request fails and will provide the Exception that caused the failure, or null if a decoder was unable to decode anything useful from the data it received. You can pass your listener in to each request using the [``listener()``](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/DrawableRequestBuilder.html#listener(com.bumptech.glide.request.RequestListener)) api.
+Although enabling debug logging is simple, it's only possible if you have access to the device. To integrate Glide with a pre-existing or more sophisticated error logging system, you can use the [`RequestListener`](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/request/RequestListener.html) class. [`onException()`](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/request/RequestListener.html#onException(java.lang.Exception, T, com.bumptech.glide.request.target.Target, boolean)) will be called when the request fails and will provide the `Exception` that caused the failure, or `null` if a decoder was unable to decode anything useful from the data it received. You can pass your listener in to each request using the [`listener()`](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/DrawableRequestBuilder.html#listener(com.bumptech.glide.request.RequestListener)) API.
 
-Be sure to return ``false`` from ``onException()`` to avoid overriding Glide's default error handling behavior. 
+Be sure to return `false` from `onException()` to avoid overriding Glide's default error handling behavior (for example notifying the `Target` of the error).
 
-
+Here's an example implementation for quick debugging purposes:
+```java
+// example usage: .listener(new LoggingListener<String, GlideDrawable>())
+public class LoggingListener<T, R> implements RequestListener<T, R> {
+    @Override public boolean onException(Exception e, Object model, Target target, boolean isFirstResource) {
+        android.util.Log.d("GLIDE", String.format(Locale.ROOT,
+                "onException(%s, %s, %s, %s)", e, model, target, isFirstResource), e);
+        return false;
+    }
+    @Override public boolean onResourceReady(Object resource, Object model, Target target, boolean isFromMemoryCache, boolean isFirstResource) {
+        android.util.Log.d("GLIDE", String.format(Locale.ROOT,
+                "onResourceReady(%s, %s, %s, %s, %s)", resource, model, target, isFromMemoryCache, isFirstResource));
+        return false;
+    }
+}
+```
+Make sure to remove any usages of this class before releasing your application!
