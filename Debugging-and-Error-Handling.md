@@ -43,4 +43,41 @@ public class LoggingListener<T, R> implements RequestListener<T, R> {
     }
 }
 ```
-Make sure to remove any usages of this class before releasing your application!
+***Make sure to remove any usages of this class before releasing your application!***
+
+## More Logging
+This list was created for 3.6.0 and may not be complete.
+
+```
+cd .../android-sdk/platform-tools
+adb shell setprop log.tag.AnimatedGifEncoder VERBOSE
+adb shell setprop log.tag.AssetUriFetcher VERBOSE
+adb shell setprop log.tag.BitmapEncoder VERBOSE
+adb shell setprop log.tag.BufferedIs VERBOSE
+adb shell setprop log.tag.ByteArrayPool VERBOSE
+adb shell setprop log.tag.CacheLoader VERBOSE
+adb shell setprop log.tag.ContentLengthStream VERBOSE
+adb shell setprop log.tag.DecodeJob VERBOSE
+adb shell setprop log.tag.DiskLruCacheWrapper VERBOSE
+adb shell setprop log.tag.Downsampler VERBOSE
+adb shell setprop log.tag.Engine VERBOSE
+adb shell setprop log.tag.EngineRunnable VERBOSE
+adb shell setprop log.tag.GenericRequest VERBOSE
+adb shell setprop log.tag.GifDecoder VERBOSE
+adb shell setprop log.tag.GifEncoder VERBOSE
+adb shell setprop log.tag.GifHeaderParser VERBOSE
+adb shell setprop log.tag.GifResourceDecoder VERBOSE
+adb shell setprop log.tag.Glide VERBOSE
+adb shell setprop log.tag.ImageHeaderParser VERBOSE
+adb shell setprop log.tag.ImageVideoDecoder VERBOSE
+adb shell setprop log.tag.IVML VERBOSE
+adb shell setprop log.tag.LocalUriFetcher VERBOSE
+adb shell setprop log.tag.LruBitmapPool VERBOSE
+adb shell setprop log.tag.MediaStoreThumbFetcher VERBOSE
+adb shell setprop log.tag.MemorySizeCalculator VERBOSE
+adb shell setprop log.tag.PreFillRunner VERBOSE
+adb shell setprop log.tag.ResourceLoader VERBOSE
+adb shell setprop log.tag.RMRetriever VERBOSE
+adb shell setprop log.tag.StreamEncoder VERBOSE
+adb shell setprop log.tag.TransformationUtils VERBOSE
+```
