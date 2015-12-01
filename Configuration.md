@@ -29,12 +29,18 @@ Then add your implementation class to your `proguard.cfg` file to allow your mod
 Finally add a meta-data tag to your `AndroidManifest.xml` file so Glide can find your module:
 
 ```xml
-<meta-data
-    android:name="com.mypackage.MyGlideModule"
-    android:value="GlideModule" />
+<manifest ...>
+    <!-- ... permissions -->
+    <application ...>
+        <meta-data
+            android:name="com.mypackage.MyGlideModule"
+            android:value="GlideModule" />
+        <!-- ... activities and other components -->
+    </application>
+</manifest>
 ```
 
-You can implement as many `GlideModule`s as you like, although each one must be added to `proguard.cfg` and each one must have its own meta-data tag in the manifest.
+You can implement as many `GlideModule`s as you like, although each one must be added to `proguard.cfg` and each one must have its own `meta-data` tag in the manifest.
 
 ## Library projects
 
