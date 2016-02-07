@@ -24,17 +24,26 @@ repositories {
 }
 ```
 
-And then change your dependencies to the snapshot version:
+And then change your dependencies to the v3 snapshot version:
 
 ```groovy
 dependencies {
-  compile "com.github.bumptech.glide:glide:3.6.0-SNAPSHOT"
-  compile "com.github.bumptech.glide:okhttp-integration:1.3.0-SNAPSHOT"
+  compile "com.github.bumptech.glide:glide:3.8.0-SNAPSHOT"
+  compile "com.github.bumptech.glide:okhttp-integration:1.5.0-SNAPSHOT"
+}
+```
+
+or the unreleased v4 snapshot version:
+
+```groovy
+dependencies {
+  compile "com.github.bumptech.glide:glide:4.0.0-SNAPSHOT"
+  compile "com.github.bumptech.glide:okhttp-integration:2.0.0-SNAPSHOT"
 }
 ```
 
 ### Maven
-This is untested and taken from a [Stack Overflow][4] question. Suggestions on improving this section are particularly welcome!
+*This is untested and taken from a [Stack Overflow][4] question. Suggestions on improving this section are particularly welcome!*
 
 Add the following to your ``~/.m2/settings.xml``:
 
@@ -61,16 +70,16 @@ Then change your dependencies to the snapshot version:
 <dependency>
   <groupId>com.github.bumptech.glide</groupId>
   <artifactId>glide</artifactId>
-  <version>3.6.0-SNAPSHOT</version>
+  <version>3.8.0-SNAPSHOT</version>
 </dependency>
 <dependency>
   <groupId>com.github.bumptech.glide</groupId>
   <artifactId>okhttp-integration</artifactId>
-  <version>1.3.0-SNAPSHOT</version>
+  <version>1.5.0-SNAPSHOT</version>
 </dependency>
 ```
 
-[1]: https://oss.sonatype.org/content/repositories/snapshots/
-[2]: https://travis-ci.org/bumptech/glide
+[1]: https://travis-ci.org/bumptech/glide
+[2]: https://oss.sonatype.org/content/repositories/snapshots/
 [3]: https://oss.sonatype.org/content/repositories/snapshots/com/github/bumptech/glide/
 [4]: http://stackoverflow.com/questions/7715321/how-to-download-snapshot-version-from-maven-snapshot-repository
