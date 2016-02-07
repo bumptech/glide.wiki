@@ -15,7 +15,7 @@ Jars can be downloaded [directly from Sonatype][3]. Double check the date to mak
 
 Add the snapshot repo to your list of repositories:
 
-```groovy
+```gradle
 repositories {
   jcenter()
   maven {
@@ -26,26 +26,26 @@ repositories {
 
 And then change your dependencies to the v3 snapshot version:
 
-```groovy
+```gradle
 dependencies {
-  compile "com.github.bumptech.glide:glide:3.8.0-SNAPSHOT"
-  compile "com.github.bumptech.glide:okhttp-integration:1.5.0-SNAPSHOT"
+  compile 'com.github.bumptech.glide:glide:3.8.0-SNAPSHOT'
+  compile 'com.github.bumptech.glide:okhttp-integration:1.5.0-SNAPSHOT'
 }
 ```
 
 or the unreleased v4 snapshot version:
 
-```groovy
+```gradle
 dependencies {
-  compile "com.github.bumptech.glide:glide:4.0.0-SNAPSHOT"
-  compile "com.github.bumptech.glide:okhttp-integration:2.0.0-SNAPSHOT"
+  compile 'com.github.bumptech.glide:glide:4.0.0-SNAPSHOT'
+  compile 'com.github.bumptech.glide:okhttp-integration:2.0.0-SNAPSHOT'
 }
 ```
 
 ### Maven
 *This is untested and taken from a [Stack Overflow][4] question. Suggestions on improving this section are particularly welcome!*
 
-Add the following to your ``~/.m2/settings.xml``:
+Add the following to your `~/.m2/settings.xml`:
 
 ```xml
 <profiles>
