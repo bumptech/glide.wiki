@@ -29,7 +29,7 @@ The networking libraries have yet another versioning and the integration librari
 
 ```gradle
 dependencies {
-    compile 'com.github.bumptech.glide:volley-integration:1.3.1@aar'
+    compile 'com.github.bumptech.glide:volley-integration:1.4.0@aar'
     //compile 'com.mcxiaoke.volley:library:1.0.8'
 }
 ```
@@ -42,7 +42,7 @@ The integration library's `GlideModule` will be merged into your application's m
 <dependency>
     <groupId>com.github.bumptech.glide</groupId>
     <artifactId>volley-integration</artifactId>
-    <version>1.3.1</version>
+    <version>1.4.0</version>
     <type>aar</type>
 </dependency>
 <dependency>
@@ -83,7 +83,7 @@ Regardless of the build system you use, you need to make sure proguard doesn't o
 
 ```gradle
 dependencies {
-    compile 'com.github.bumptech.glide:okhttp-integration:1.3.1@aar'
+    compile 'com.github.bumptech.glide:okhttp-integration:1.4.0@aar'
     //compile 'com.squareup.okhttp:okhttp:2.2.0'
 }
 ```
@@ -96,7 +96,7 @@ The integration library's `GlideModule` will be merged into your application's m
 <dependency>
     <groupId>com.github.bumptech.glide</groupId>
     <artifactId>okhttp-integration</artifactId>
-    <version>1.3.1</version>
+    <version>1.4.0</version>
     <type>aar</type>
 </dependency>
 <!--
@@ -155,6 +155,6 @@ When overriding default behaviour make sure your custom `GlideModule` is registe
 [5]: https://github.com/bumptech/glide/blob/master/library/src/main/java/com/bumptech/glide/module/GlideModule.java
 [6]: https://github.com/bumptech/glide/wiki/Configuration
 [7]: https://github.com/bumptech/glide/releases
-[8]: https://github.com/bumptech/glide/releases/download/v3.6.1/glide-volley-integration-1.3.1.jar
-[9]: https://github.com/bumptech/glide/releases/download/v3.6.1/glide-okhttp-integration-1.3.1.jar
+[8]: https://github.com/bumptech/glide/releases/download/v3.7.0/glide-volley-integration-1.4.0.jar
+[9]: https://github.com/bumptech/glide/releases/download/v3.7.0/glide-okhttp-integration-1.4.0.jar
 [10]: https://github.com/bumptech/glide/tree/3.0/integration
