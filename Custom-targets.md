@@ -84,7 +84,7 @@ Glide.with(yourFragment)
     });
 ```
 
-Although this is a great simple example, in general I wouldn't recommend generate Palettes this way. Instead checkout Glide's [`ResourceTranscoder` interface](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/load/resource/transcode/ResourceTranscoder.html) and [`.transcode()`](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/BitmapTypeRequest.html#transcode(com.bumptech.glide.load.resource.transcode.ResourceTranscoder, java.lang.Class)) method and consider returning a custom resource containing both your Bitmap and a Palette generated on a background thread.
+Although this is a great simple example, in general I wouldn't recommend generate Palettes this way. Instead checkout Glide's [`ResourceTranscoder` interface](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/load/resource/transcode/ResourceTranscoder.html) and [`.transcode()`](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/BitmapTypeRequest.html#transcode(com.bumptech.glide.load.resource.transcode.ResourceTranscoder, java.lang.Class)) method and consider returning a custom resource containing both your Bitmap and a Palette generated on a background thread. One possible problem with the above is the second asynchron call: the `ViewHolder` may be already recycled by the time Palette finishes with the swatch generation so it may end up updating an item at the wrong position.
  
 ## Palette example
 Palette integration should be coming in the next release, but until then here's a how to integrate it quickly with Glide 3's resource loading flow:
