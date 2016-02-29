@@ -84,6 +84,131 @@ Glide.with(yourFragment)
     });
 ```
 
-Although this is a great simple example, in general I wouldn't recommend generate Palettes this way. Instead checkout Glide's [ResourceTranscoder interface](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/load/resource/transcode/ResourceTranscoder.html) and [``.transcode()``](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/BitmapTypeRequest.html#transcode(com.bumptech.glide.load.resource.transcode.ResourceTranscoder, java.lang.Class)) method and consider returning a custom resource containing both your Bitmap and a Palette generated on a background thread. More on this coming soon...
+Although this is a great simple example, in general I wouldn't recommend generate Palettes this way. Instead checkout Glide's [`ResourceTranscoder` interface](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/load/resource/transcode/ResourceTranscoder.html) and [`.transcode()`](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/BitmapTypeRequest.html#transcode(com.bumptech.glide.load.resource.transcode.ResourceTranscoder, java.lang.Class)) method and consider returning a custom resource containing both your Bitmap and a Palette generated on a background thread.
  
-        
+## Palette example
+Palette integration should be coming in the next release, but until then here's a how to integrate it quickly with Glide 3's resource loading flow:
+
+```java
+public class PaletteBitmap {
+    public final Palette palette;
+    public final Bitmap bitmap;
+
+    public PaletteBitmap(Bitmap bitmap, Palette palette) {
+        this.bitmap = bitmap;
+        this.palette = palette;
+    }
+}
+public class PaletteBitmapResource implements Resource<PaletteBitmap> {
+    private final PaletteBitmap paletteBitmap;
+    private final BitmapPool bitmapPool;
+
+    public PaletteBitmapResource(PaletteBitmap paletteBitmap, BitmapPool bitmapPool) {
+        this.paletteBitmap = paletteBitmap;
+        this.bitmapPool = bitmapPool;
+    }
+
+    @Override public PaletteBitmap get() {
+        return paletteBitmap;
+    }
+
+    @Override public int getSize() {
+        return Util.getBitmapByteSize(paletteBitmap.bitmap);
+    }
+
+    @Override public void recycle() {
+        if (!bitmapPool.put(paletteBitmap.bitmap)) {
+            paletteBitmap.bitmap.recycle();
+        }
+    }
+}
+public class PaletteBitmapTranscoder implements ResourceTranscoder<Bitmap, PaletteBitmap> {
+    private final BitmapPool bitmapPool;
+
+    public PaletteBitmapTranscoder(Context context) {
+        this.bitmapPool = Glide.get(context).getBitmapPool();
+    }
+
+    @Override public Resource<PaletteBitmap> transcode(Resource<Bitmap> toTranscode) {
+        Bitmap bitmap = toTranscode.get();
+        Palette palette = new Palette.Builder(bitmap).generate();
+        PaletteBitmap result = new PaletteBitmap(bitmap, palette);
+        return new PaletteBitmapResource(result, bitmapPool);
+    }
+
+    @Override public String getId() {
+        return PaletteBitmapTranscoder.class.getName();
+    }
+}
+```
+
+The above are the common classes to glue Glide and Support-palette together. The following is an example usage of those classes:
+```java
+private static class PaletteAdapter extends Adapter<PaletteAdapter.ImageTextViewHolder> {
+	private final BitmapRequestBuilder<String, PaletteBitmap> glideRequest;
+	private final List<String> data;
+	private final @ColorInt int defaultColor;
+	public PaletteAdapter(Context context, RequestManager glide, List<String> data) {
+		this.data = data;
+		this.defaultColor = ContextCompat.getColor(context, R.color.default_background);
+		this.glideRequest = glide
+				.fromString()
+				.asBitmap()
+				.transcode(new PaletteBitmapTranscoder(context), PaletteBitmap.class)
+				.fitCenter()
+				.diskCacheStrategy(DiskCacheStrategy.ALL)
+		;
+	}
+	@Override public int getItemCount() {
+		return data.size();
+	}
+	@Override public ImageTextViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+		LayoutInflater inflater = LayoutInflater.from(parent.getContext());
+		View view = inflater.inflate(R.layout.list_item, parent, false);
+		return new ImageTextViewHolder(view);
+	}
+	@Override public void onBindViewHolder(final ImageTextViewHolder holder, int position) {
+		// reset color so it looks like the view was just inflated even if it was recycled
+		// this is to prevent inheriting another position's colors
+		holder.itemView.setBackgroundColor(defaultColor);
+		String url = data.get(position);
+		if (url != null) { // simulate an optional url from the data item
+			holder.imageView.setVisibility(View.VISIBLE);
+			glideRequest
+					.load(url)
+					.into(new ImageViewTarget<PaletteBitmap>(holder.imageView) {
+						@Override protected void setResource(PaletteBitmap resource) {
+							super.view.setImageBitmap(resource.bitmap);
+							int color = resource.palette.getVibrantColor(defaultColor);
+							holder.itemView.setBackgroundColor(color);
+						}
+					});
+		} else {
+			// clear when no image is shown, don't use holder.imageView.setImageDrawable(null) to do the same
+			Glide.clear(holder.imageView);
+			holder.imageView.setVisibility(View.GONE);
+		}
+	}
+	@Override public void onViewRecycled(ImageTextViewHolder holder) {
+		super.onViewRecycled(holder);
+		// optional, but recommended way to clear up the resources used by Glide
+		Glide.clear(holder.imageView);
+	}
+	static class ImageTextViewHolder extends RecyclerView.ViewHolder {
+		final ImageView imageView;
+		public ImageTextViewHolder(View itemView) {
+			super(itemView);
+			imageView = (ImageView)itemView.findViewById(R.id.image);
+		}
+	}
+}
+```
+
+And here's how you construct your adapter:
+```java
+recyclerView.setAdapter(new PaletteAdapter(getContext(), Glide.with(this), Arrays.asList(
+		"http://url1",
+		"http://url2"
+)));
+```
+Notice that `Glide.with(this)` is passed to the adapter. If you implement it this way the same adapter could work anywhere within your app(s), be it Activity or Fragment and there's no dependency of constructor overloads needed to achieve that.
