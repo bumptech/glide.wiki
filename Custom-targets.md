@@ -94,7 +94,7 @@ public class PaletteBitmap {
     public final Palette palette;
     public final Bitmap bitmap;
 
-    public PaletteBitmap(Bitmap bitmap, Palette palette) {
+    public PaletteBitmap(@NonNull Bitmap bitmap, @NonNull Palette palette) {
         this.bitmap = bitmap;
         this.palette = palette;
     }
@@ -103,7 +103,7 @@ public class PaletteBitmapResource implements Resource<PaletteBitmap> {
     private final PaletteBitmap paletteBitmap;
     private final BitmapPool bitmapPool;
 
-    public PaletteBitmapResource(PaletteBitmap paletteBitmap, BitmapPool bitmapPool) {
+    public PaletteBitmapResource(@NonNull PaletteBitmap paletteBitmap, @NonNull BitmapPool bitmapPool) {
         this.paletteBitmap = paletteBitmap;
         this.bitmapPool = bitmapPool;
     }
@@ -125,7 +125,7 @@ public class PaletteBitmapResource implements Resource<PaletteBitmap> {
 public class PaletteBitmapTranscoder implements ResourceTranscoder<Bitmap, PaletteBitmap> {
     private final BitmapPool bitmapPool;
 
-    public PaletteBitmapTranscoder(Context context) {
+    public PaletteBitmapTranscoder(@NonNull Context context) {
         this.bitmapPool = Glide.get(context).getBitmapPool();
     }
 
@@ -144,7 +144,7 @@ public class PaletteBitmapTranscoder implements ResourceTranscoder<Bitmap, Palet
 
 The above are the common classes to glue Glide and Support-palette together. The following is an example usage of those classes:
 ```java
-private static class PaletteAdapter extends Adapter<PaletteAdapter.ImageTextViewHolder> {
+public static class PaletteAdapter extends Adapter<PaletteAdapter.ImageTextViewHolder> {
 	private final BitmapRequestBuilder<String, PaletteBitmap> glideRequest;
 	private final List<String> data;
 	private final @ColorInt int defaultColor;
