@@ -1,5 +1,5 @@
 # Why
-Glide re-uses resources to avoid unnecessary allocations. Dalvik (before Lollipop) has two basic modes for garbage collection, ``GC_CONCURRENT`` and ``GC_FOR_ALLOC``. ``GC_CONCURRENT`` blocks the main thread twice for about 5ms for each collection. Since each operation is less than a single frame (16ms), ``GC_CONCURRENT`` tends not to cause your application to drop frames. In contrast, ``GC_FOR_ALLOC`` is a stop the world collection that can block the main thread for 125+ms. GC_FOR_ALLOC virtually always causes your application to drop multiple frames, resulting in visible stuttering, particularly while scrolling.
+Glide re-uses resources to avoid unnecessary allocations. Dalvik (before Lollipop) has two basic modes for garbage collection, `GC_CONCURRENT` and `GC_FOR_ALLOC`. `GC_CONCURRENT` blocks the main thread twice for about 5ms for each collection. Since each operation is less than a single frame (16ms), `GC_CONCURRENT` tends not to cause your application to drop frames. In contrast, `GC_FOR_ALLOC` is a stop the world collection that can block the main thread for 125+ms. GC_FOR_ALLOC virtually always causes your application to drop multiple frames, resulting in visible stuttering, particularly while scrolling.
 
 Unfortunately Dalvik seems to handle even modest allocations (a 16kb buffer for example) poorly. Repeated moderate allocations, or even a single large allocation (say for a Bitmap), will cause GC_FOR_ALLOC. Therefore, the more you allocate, the more stop the world garbage collections you incur, and the more frames your application drops.
 
@@ -11,13 +11,13 @@ Glide takes a permissive approach to re-use resource, which means that although 
 ## Signals
 Glide uses two simple signals to identify resources that can be re-used:
 
-1. [``Glide.clear()``][1]
+1. [`Glide.clear()`][1]
     
-    Calling ``clear()`` on a [View][2] or a [Target][3] indicates both that Glide should cancel any in progress loads and that it is safe for Glide to return any resources (Bitmaps, byte arrays etc) displayed in the Target to a resource pool. Users may manually call ``clear()`` at any time, however they are not typically required to do so due to #2:
+    Calling `clear()` on a [View][2] or a [Target][3] indicates both that Glide should cancel any in progress loads and that it is safe for Glide to return any resources (Bitmaps, byte arrays etc) displayed in the Target to a resource pool. Users may manually call `clear()` at any time, however they are not typically required to do so due to #2:
 
 2.  View or Target re-use
 
-    Whenever a user starts a new load into an existing View or Target, Glide first calls [``clear()``][1] on the View or Target to cancel any previous load and/or re-use any displayed resources. As a result, Glide will automatically pool resources and manage loads for users who re-use Views in ListView or RecyclerView. 
+    Whenever a user starts a new load into an existing View or Target, Glide first calls [`clear()`][1] on the View or Target to cancel any previous load and/or re-use any displayed resources. As a result, Glide will automatically pool resources and manage loads for users who re-use Views in ListView or RecyclerView. 
 
 ## Reference counting
 To avoid unnecessary work, if two requests are made that map to the same resource, Glide will the single resource to both callers. As a result, a single signal that a resource is no longer used is not sufficient. To avoid recycling resources that are used by one caller, but not the other, Glide uses reference counting to track resources.
@@ -25,9 +25,9 @@ To avoid unnecessary work, if two requests are made that map to the same resourc
 Providing a given resource to a Target or a View increments the reference count for the resource by one. Clearing a given Target or View decrements the reference count by one. When the reference count drops to zero, Glide will recycle the resource and return its contents to any available pools.
 
 ## Pooling
-Glide's [Resource][4] API contains a [``recycle()``][5] method that is called when Glide believes a resource has no more consumers.  
+Glide's [Resource][4] API contains a [`recycle()`][5] method that is called when Glide believes a resource has no more consumers.  
 
-Glide currently provides a [BitmapPool][6] interface that allows Resources to obtain ``Bitmap`` and re-use Bitmap objects. Glide's BitmapPool can be obtained from any Context using the Glide singleton:
+Glide currently provides a [BitmapPool][6] interface that allows Resources to obtain `Bitmap` and re-use Bitmap objects. Glide's BitmapPool can be obtained from any Context using the Glide singleton:
 
 ```java
 Glide.get(context).getBitmapPool();
@@ -42,26 +42,36 @@ Unfortunately pooling makes it difficult to assert that a user isn't misusing a 
 
 ## Symptoms
 
-1. ``Cannot draw a recycled Bitmap``
+1. `Cannot draw a recycled Bitmap`
 
-    Glide's BitmapPool has a fixed size. When Bitmaps are evicted from the pool without being re-used, Glide will call [``recycle()``][9]. If an application inadvertently continues to hold on to the Bitmap even after indicating to Glide that it is safe to recycle it, the application may then attempt to draw the Bitmap, resulting in a crash.
+    Glide's BitmapPool has a fixed size. When Bitmaps are evicted from the pool without being re-used, Glide will call [`recycle()`][9]. If an application inadvertently continues to hold on to the Bitmap even after indicating to Glide that it is safe to recycle it, the application may then attempt to draw the Bitmap, resulting in a crash.
 
-2. Views flicker between images or the same image shows up in multiple views
+2. `Can't call reconfigure() on a recycled bitmap`
+
+    Resources are returned to Glide's BitmapPool when they're not in use any more. This is handled internally based on the lifecycle of a `Request` (who controls `Resource`s). If something calls [`recycle()`][9] on those Bitmaps, but they're still in the pool, Glide cannot re-use them and your app crashes with the above message. One key point here is that the crash will likely happen in the future at another point in your app, and not where the offending code was executed!
+
+3. Views flicker between images or the same image shows up in multiple views
 
     If a Bitmap is returned to the BitmapPool multiple times, or is returned to the pool but still held on to by a View, another image may be decoded into the Bitmap. If this happens, the contents of the Bitmap are replaced with the new image. Views may still attempt to draw the Bitmap during this process, which will result either in artifacts or in the original View showing a new image.
 
 ## Causes
-The two most common causes of these issues are:
+The most common causes of these issues are:
 
 1. Attempting to load two different resources into the same Target.
    
-    There is no safe way to load multiple resources into a single Target in Glide. Users can use the [``thumbnail()``][10] API to load a series of resources into a Target, but it is only safe to reference each resource until the next call to [``onResourceReady()``][11]. 
+    There is no safe way to load multiple resources into a single Target in Glide. Users can use the [`thumbnail()`][10] API to load a series of resources into a Target, but it is only safe to reference each resource until the next call to [`onResourceReady()`][11]. 
 
-    Users who want to load multiple resources into the same View can do so by using two separate Targets. To make sure that the loads don't cancel each other, users either need to avoid [ViewTarget][12] subclasses, or use a custom ViewTarget subclass and override [``setRequest()``][13] and [``getRequest()``][14] so that they do not use the View's tag to store the Request.
+    Users who want to load multiple resources into the same View can do so by using two separate Targets. To make sure that the loads don't cancel each other, users either need to avoid [ViewTarget][12] subclasses, or use a custom ViewTarget subclass and override [`setRequest()`][13] and [`getRequest()`][14] so that they do not use the View's tag to store the Request.
 
 2. Loading a resource into a Target, clearing or reusing the Target, and continuing to reference the resource.
 
-    The easiest way to avoid this error is to make sure that all references to a resource are nulled out when [``onLoadCleared()``][15] is called. It is generally safe to load a Bitmap and then de-reference the Target. It is not safe to load a Bitmap, clear the Target, and continue to reference the Bitmap. 
+    The easiest way to avoid this error is to make sure that all references to a resource are nulled out when [`onLoadCleared()`][15] is called. It is generally safe to load a Bitmap and then de-reference the Target. It is not safe to load a Bitmap, clear the Target, and continue to reference the Bitmap.
+
+3.  Recycling the original `Bitmap` in a [`Transformation<Bitmap>`][16].
+
+    As the JavaDoc says in [`Transformation`][16] the original Bitmap will be automatically recycled when needed. [This is an important difference from other loader libraries, for example Picasso.][17]. `BitmapTransformation` provides the boilerplate to handle Glide's `Resource` creation, but the recycling is done internally, so both `Transformation` and `BitmapTransformation` must not recycle the passed-in `Bitmap` or `Resource`.  
+    Worth noting the any intermediate bitmaps that the custom transformation gets from pool, but does not return from `transform` must be *either* put back to the pool or be recycled, but never both. Take a look at https://github.com/wasabeef/glide-transformations for some custom transformations.
+
 
 [1]: http://bumptech.github.io/glide/javadocs/350/com/bumptech/glide/Glide.html#clear(com.bumptech.glide.request.target.Target)
 [2]: http://developer.android.com/reference/android/view/View.html
@@ -78,3 +88,5 @@ The two most common causes of these issues are:
 [13]: http://bumptech.github.io/glide/javadocs/350/com/bumptech/glide/request/target/ViewTarget.html#setRequest(com.bumptech.glide.request.Request)
 [14]: http://bumptech.github.io/glide/javadocs/350/com/bumptech/glide/request/target/ViewTarget.html#getRequest()
 [15]: http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/request/target/Target.html#onLoadCleared(android.graphics.drawable.Drawable)
+[16]: http://bumptech.github.io/glide/javadocs/350/com/bumptech/glide/load/resource/bitmap/BitmapTransformation.html
+[17]: http://vardhan-justlikethat.blogspot.hu/2014/09/android-image-loading-libraries-picasso.html?showComment=1429294826669#c5507604261259603599
