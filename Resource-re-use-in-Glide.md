@@ -69,8 +69,8 @@ The most common causes of these issues are:
 
 3.  Recycling the original `Bitmap` in a [`Transformation<Bitmap>`][16].
 
-    As the JavaDoc says in [`Transformation`][16] the original Bitmap will be automatically recycled when needed. [This is an important difference from other loader libraries, for example Picasso.][17]. `BitmapTransformation` provides the boilerplate to handle Glide's `Resource` creation, but the recycling is done internally, so both `Transformation` and `BitmapTransformation` must not recycle the passed-in `Bitmap` or `Resource`.  
-    Worth noting the any intermediate bitmaps that the custom transformation gets from pool, but does not return from `transform` must be *either* put back to the pool or be recycled, but never both. Take a look at https://github.com/wasabeef/glide-transformations for some custom transformations.
+    As the JavaDoc says in [`Transformation`][16] the original Bitmap will be automatically recycled when needed. [This is an important difference from other loader libraries, for example Picasso.][17] `BitmapTransformation` provides the boilerplate to handle Glide's `Resource` creation, but the recycling is done internally, so both `Transformation` and `BitmapTransformation` must not recycle the passed-in `Bitmap` or `Resource`.  
+    Worth noting the any intermediate bitmaps that the custom transformation gets from pool, but does not return from `transform` must be *either* put back to the pool or be recycled, but never both. See also [how to handle re-use in Transformations][18]. Take a look at https://github.com/wasabeef/glide-transformations for some custom transformations.
 
 
 [1]: http://bumptech.github.io/glide/javadocs/350/com/bumptech/glide/Glide.html#clear(com.bumptech.glide.request.target.Target)
@@ -90,3 +90,4 @@ The most common causes of these issues are:
 [15]: http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/request/target/Target.html#onLoadCleared(android.graphics.drawable.Drawable)
 [16]: http://bumptech.github.io/glide/javadocs/350/com/bumptech/glide/load/resource/bitmap/BitmapTransformation.html
 [17]: http://vardhan-justlikethat.blogspot.hu/2014/09/android-image-loading-libraries-picasso.html?showComment=1429294826669#c5507604261259603599
+[18]: https://github.com/bumptech/glide/wiki/Transformations#bitmap-re-use
