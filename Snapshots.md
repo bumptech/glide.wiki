@@ -19,7 +19,7 @@ Add the snapshot repo to your list of repositories:
 repositories {
   jcenter()
   maven {
-    name 'glide'
+    name 'glide-snapshot'
     url 'http://oss.sonatype.org/content/repositories/snapshots'
   }
 }
@@ -83,14 +83,13 @@ Then change your dependencies to the snapshot version:
 ### Building snapshots locally
 If you want to get the same files that would be released execute this command:
 ```shell
-gradlew clean buildArchives uploadArchives --stacktrace --info -PSNAPSHOT_REPOSITORY_URL=file://p:\path\to\repo-snapshot -PRELEASE_REPOSITORY_URL=file://p:\path\to\repo-release
+gradlew clean buildArchives uploadArchives --stacktrace --info -PSNAPSHOT_REPOSITORY_URL=file://p:\path\to\repo -PRELEASE_REPOSITORY_URL=file://p:\path\to\repo
 ```
 This will create a m2 repository folder that you can consume with Gradle in a project to test your change:
 ```gradle
 repositories {
-  flatDir name: 'local-snapshot', dirs: 'p:\\path\\to\\repo-snapshot'
-  flatDir name: 'local-release', dirs: 'p:\\path\\to\\repo-release'
-  // make sure flatDirs are declared before `maven { name: 'glide' ... }` so they're queried first
+  // make sure this is declared before glide-snapshot so it's queried first
+  maven { name 'glide-local'; url 'p:\\path\\to\\repo' }
 }
 dependencies {
   // enable this to make sure changes are picked up immediately
