@@ -142,7 +142,8 @@ public class PaletteBitmapTranscoder implements ResourceTranscoder<Bitmap, Palet
 }
 ```
 
-The above are the common classes to glue Glide and Support-palette together. The following is an example usage of those classes:
+The above are the common classes to glue Glide and Support-palette together.
+The following is an example usage of those classes ([full working code in glide-support](https://github.com/TWiStErRob/glide-support/tree/master/src/glide3/java/com/bumptech/glide/supportapp/github/_1013_palette)):
 ```java
 public static class PaletteAdapter extends Adapter<PaletteAdapter.ImageTextViewHolder> {
 	private final BitmapRequestBuilder<String, PaletteBitmap> glideRequest;
