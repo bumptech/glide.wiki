@@ -18,7 +18,7 @@ There are two parts to depending on any integration library:
  For specific instructions for each of Glide's current integration libraries, see below.
 
 ## Which version should I pick?
-The integration libraries are versioned together with the Glide releases, but follow different numbering. Make sure you pick the version that corresponds to your Glide dependency version. Check the Downloads on [releases page][7] for versions.
+The integration libraries are versioned together with the Glide releases, but follow different numbering. Make sure you pick the version that corresponds to your Glide dependency version. Check the Downloads on [releases page][10] for versions.
 
 The networking libraries have yet another versioning and the integration libraries depend on those versions via transitive Maven/Gradle dependencies when used through Maven Central/JCenter, you can override the version by explicitly including the networking library dependency.
 
@@ -34,7 +34,7 @@ dependencies {
 }
 ```
 
-The integration library's `GlideModule` will be merged into your application's manifest automatically.
+When you use the `@aar` qualifier the integration library's `GlideModule` will be merged into your application's manifest automatically. When using `@jar` or omitting the qualifier you need [include the library module](#volley-manifest) yourself or [use the classes in your own `GlideModule`](#overriding-default-behaviour).
 
 ## Volley with Maven
 
@@ -55,7 +55,7 @@ The integration library's `GlideModule` will be merged into your application's m
 See the [corresponding manifest section](#volley-manifest) to include the integration library's `GlideModule`.
 
 ## Volley Manually
-Download the [glide-volley-integration-\<version\>.jar][8] from the [releases page][7] and add it to your Android app's compile classpath.
+Download the [glide-volley-integration-\<version\>.jar][11] from the [releases page][10] and add it to your Android app's compile classpath.
 
 See the [corresponding manifest section](#volley-manifest) to include the integration library's `GlideModule`.
 
@@ -88,7 +88,7 @@ dependencies {
 }
 ```
 
-The integration library's `GlideModule` will be merged into your application's manifest automatically.
+When you use the `@aar` qualifier the integration library's `GlideModule` will be merged into your application's manifest automatically. When using `@jar` or omitting the qualifier you need [include the library module](#okhttp-manifest) yourself or [use the classes in your own `GlideModule`](#overriding-default-behaviour).
 
 ## OkHttp with Maven
 
@@ -111,7 +111,7 @@ The integration library's `GlideModule` will be merged into your application's m
 See the [corresponding manifest section](#okhttp-manifest) to include the integration library's `GlideModule`.
 
 ## OkHttp Manually
-Download the [glide-okhttp-integration-\<version\>.jar][9] from the [releases page][7] and add it to your Android app's compile classpath.
+Download the [glide-okhttp-integration-\<version\>.jar][12] from the [releases page][10] and add it to your Android app's compile classpath.
 
 See the [corresponding manifest section](#okhttp-manifest) to include the integration library's `GlideModule`.
 
@@ -132,6 +132,62 @@ Regardless of the build system you use, you need to make sure proguard doesn't o
 -keep class com.bumptech.glide.integration.okhttp.OkHttpGlideModule
 ```
 
+# OkHttp 3
+[OkHttp][2] is an HTTP client that’s efficient by default, perseveres when the network is troublesome and is easy to use.
+
+## OkHttp 3 with Gradle
+
+```gradle
+dependencies {
+    compile 'com.github.bumptech.glide:okhttp3-integration:1.4.0@aar'
+    //compile 'com.squareup.okhttp3:okhttp:3.2.0'
+}
+```
+
+When you use the `@aar` qualifier the integration library's `GlideModule` will be merged into your application's manifest automatically. When using `@jar` or omitting the qualifier you need [include the library module](#okhttp3-manifest) yourself or [use the classes in your own `GlideModule`](#overriding-default-behaviour).
+
+## OkHttp 3 with Maven
+
+```xml
+<dependency>
+    <groupId>com.github.bumptech.glide</groupId>
+    <artifactId>okhttp3-integration</artifactId>
+    <version>1.4.0</version>
+    <type>aar</type>
+</dependency>
+<!--
+<dependency>
+    <groupId>com.squareup.okhttp3</groupId>
+    <artifactId>okhttp</artifactId>
+    <version>3.2.0</version>
+    <type>jar</type>
+</dependency>
+-->
+```
+See the [corresponding manifest section](#okhttp-3-manifest) to include the integration library's `GlideModule`.
+
+## OkHttp 3 Manually
+Download the [glide-okhttp3-integration-\<version\>.jar][13] from the [releases page][10] and add it to your Android app's compile classpath.
+
+See the [corresponding manifest section](#okhttp-3-manifest) to include the integration library's `GlideModule`.
+
+## OkHttp 3 Manifest
+If you build with Maven, Ant, or any build system that does not support manifest merging, you must manually add the `GlideModule` metadata tag in your `AndroidManifest.xml`:
+
+```xml
+<meta-data
+    android:name="com.bumptech.glide.integration.okhttp3.OkHttpGlideModule"
+    android:value="GlideModule" />
+```
+
+## OkHttp 3 Proguard
+
+Regardless of the build system you use, you need to make sure proguard doesn't obfuscate or strip the `VolleyGlideModule` class so it can be instantiated using reflection. Add the following to your `proguard.cfg` file (or see the [generic section](#generic-proguard)):
+
+```pro
+-keep class com.bumptech.glide.integration.okhttp3.OkHttpGlideModule
+```
+
 # More Options
 
 ## Generic Proguard
@@ -144,7 +200,7 @@ You have an alternative to keep all possible `GlideModule` modules:
 This has the added benefit that it doesn't need to change if/when you change integration libraries, or customize the integration library's behavior. It also includes any additional modules which you may add later and portable between projects.
 
 ## Overriding default behaviour
-All integration libraries have additional options if you're not satisfied with the defaults. For example adding retry-behaviour. See the source code of the integration libraries' `GlideModule`s at [`/integration/<lib>/src/main/java/<package>`][10] for how the default registration is done. You can then modify the behavior by changing the arguments for the `UrlLoader.Factory` class in your own custom `GlideModule`.
+All integration libraries have additional options if you're not satisfied with the defaults. For example adding retry-behaviour. See the source code of the integration libraries' `GlideModule`s at [`/integration/<lib>/src/main/java/<package>`][7] for how the default registration is done. You can then modify the behavior by changing the arguments for the `UrlLoader.Factory` class in your own custom `GlideModule`.
 
 When overriding default behaviour make sure your custom `GlideModule` is registered in the manifest and the default one is excluded. Exclusion may mean removing the corresponding metadata from the manifest or using the jar dependency instead of the aar one. For more info on `GlideModule`s see the [Configuration][6] wiki page.
 
@@ -154,7 +210,8 @@ When overriding default behaviour make sure your custom `GlideModule` is registe
 [4]: http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/load/model/ModelLoader.html
 [5]: https://github.com/bumptech/glide/blob/master/library/src/main/java/com/bumptech/glide/module/GlideModule.java
 [6]: https://github.com/bumptech/glide/wiki/Configuration
-[7]: https://github.com/bumptech/glide/releases
-[8]: https://github.com/bumptech/glide/releases/download/v3.7.0/glide-volley-integration-1.4.0.jar
-[9]: https://github.com/bumptech/glide/releases/download/v3.7.0/glide-okhttp-integration-1.4.0.jar
-[10]: https://github.com/bumptech/glide/tree/3.0/integration
+[7]: https://github.com/bumptech/glide/tree/3.0/integration
+[10]: https://github.com/bumptech/glide/releases
+[11]: https://github.com/bumptech/glide/releases/download/v3.7.0/glide-volley-integration-1.4.0.jar
+[12]: https://github.com/bumptech/glide/releases/download/v3.7.0/glide-okhttp-integration-1.4.0.jar
+[13]: https://github.com/bumptech/glide/releases/download/v3.7.0/glide-okhttp3-integration-1.4.0.jar
