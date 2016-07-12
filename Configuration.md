@@ -18,14 +18,21 @@ public class MyGlideModule implements GlideModule {
 }
 ```
 
-Then add your implementation class to your `proguard.cfg` file to allow your module to be instantiated via reflection. The performance overhead is minimal because each module is instantiated a single time when the first request with Glide is made.
+You can implement as many `GlideModule`s as you like, although each one must be added to ProGuard/DexGuard exceptions and each one must have its own `meta-data` tag in the manifest. See below for more details on these.
+
+### Keeping a GlideModule
+Then add your implementation class to your `proguard.cfg`/`proguard.pro` file to allow your module to be instantiated via reflection. This will make sure ProGuard and DexGuard is not marking it as unused. The performance overhead of reflection is minimal, because each module is instantiated a single time, when the first request with Glide is made.
 
 ```proguard
 -keepnames class com.mypackage.MyGlideModule
 # or more generally:
 #-keep public class * implements com.bumptech.glide.module.GlideModule
+
+# for DexGuard only
+-keepresourcexmlelements manifest/application/meta-data@value=GlideModule
 ```
 
+### Registering a GlideModule
 Finally add a meta-data tag to your `AndroidManifest.xml` file so Glide can find your module:
 
 ```xml
@@ -39,8 +46,6 @@ Finally add a meta-data tag to your `AndroidManifest.xml` file so Glide can find
     </application>
 </manifest>
 ```
-
-You can implement as many `GlideModule`s as you like, although each one must be added to `proguard.cfg` and each one must have its own `meta-data` tag in the manifest.
 
 ## Library projects
 
