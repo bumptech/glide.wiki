@@ -58,7 +58,7 @@ Although Glide allows multiple `GlideModule` to be registered per application, i
 If a conflict is unavoidable, applications should default to defining their own module that manually resolves the conflict and provides all dependencies required by the library modules. Gradle users, or any other user using a manifest merger, can exclude conflicting modules by adding a tag to their `AndroidManifest.xml` to exclude the corresponding meta-data tags:
 
 ```xml
-<meta-data android:name=”com.mypackage.MyGlideModule” tools:node=”remove” />
+<meta-data android:name="com.mypackage.MyGlideModule" tools:node="remove" />
 ```
 
 # Global Configuration
