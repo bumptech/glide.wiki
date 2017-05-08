@@ -29,8 +29,9 @@ The networking libraries have yet another versioning and the integration librari
 
 ```gradle
 dependencies {
-    compile 'com.github.bumptech.glide:volley-integration:1.4.0@aar'
+    compile 'com.github.bumptech.glide:volley-integration:1.5.0@aar'
     //compile 'com.mcxiaoke.volley:library:1.0.8'
+    // but should be compatible with latest as well, if you want to override it
 }
 ```
 
@@ -42,7 +43,7 @@ When you use the `@aar` qualifier the integration library's `GlideModule` will b
 <dependency>
     <groupId>com.github.bumptech.glide</groupId>
     <artifactId>volley-integration</artifactId>
-    <version>1.4.0</version>
+    <version>1.5.0</version>
     <type>aar</type>
 </dependency>
 <dependency>
@@ -83,8 +84,9 @@ Regardless of the build system you use, you need to make sure proguard doesn't o
 
 ```gradle
 dependencies {
-    compile 'com.github.bumptech.glide:okhttp-integration:1.4.0@aar'
+    compile 'com.github.bumptech.glide:okhttp-integration:1.5.0@aar'
     //compile 'com.squareup.okhttp:okhttp:2.2.0'
+    // but should be compatible with latest as well, if you want to override it
 }
 ```
 
@@ -96,7 +98,7 @@ When you use the `@aar` qualifier the integration library's `GlideModule` will b
 <dependency>
     <groupId>com.github.bumptech.glide</groupId>
     <artifactId>okhttp-integration</artifactId>
-    <version>1.4.0</version>
+    <version>1.5.0</version>
     <type>aar</type>
 </dependency>
 <!--
@@ -139,8 +141,9 @@ Regardless of the build system you use, you need to make sure proguard doesn't o
 
 ```gradle
 dependencies {
-    compile 'com.github.bumptech.glide:okhttp3-integration:1.4.0@aar'
+    compile 'com.github.bumptech.glide:okhttp3-integration:1.5.0@aar'
     //compile 'com.squareup.okhttp3:okhttp:3.2.0'
+    // but should be compatible with latest as well, if you want to override it
 }
 ```
 
@@ -152,7 +155,7 @@ When you use the `@aar` qualifier the integration library's `GlideModule` will b
 <dependency>
     <groupId>com.github.bumptech.glide</groupId>
     <artifactId>okhttp3-integration</artifactId>
-    <version>1.4.0</version>
+    <version>1.5.0</version>
     <type>aar</type>
 </dependency>
 <!--
@@ -212,6 +215,6 @@ When overriding default behaviour make sure your custom `GlideModule` is registe
 [6]: https://github.com/bumptech/glide/wiki/Configuration
 [7]: https://github.com/bumptech/glide/tree/3.0/integration
 [10]: https://github.com/bumptech/glide/releases
-[11]: https://github.com/bumptech/glide/releases/download/v3.7.0/glide-volley-integration-1.4.0.jar
-[12]: https://github.com/bumptech/glide/releases/download/v3.7.0/glide-okhttp-integration-1.4.0.jar
-[13]: https://github.com/bumptech/glide/releases/download/v3.7.0/glide-okhttp3-integration-1.4.0.jar
+[11]: https://github.com/bumptech/glide/releases/download/v3.8.0/glide-volley-integration-1.5.0.jar
+[12]: https://github.com/bumptech/glide/releases/download/v3.8.0/glide-okhttp-integration-1.5.0.jar
+[13]: https://github.com/bumptech/glide/releases/download/v3.8.0/glide-okhttp3-integration-1.5.0.jar
