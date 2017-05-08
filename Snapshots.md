@@ -29,8 +29,8 @@ And then change your dependencies to the v3 snapshot version:
 
 ```gradle
 dependencies {
-  compile 'com.github.bumptech.glide:glide:3.8.0-SNAPSHOT'
-  compile 'com.github.bumptech.glide:okhttp-integration:1.5.0-SNAPSHOT'
+  compile 'com.github.bumptech.glide:glide:3.9.0-SNAPSHOT'
+  compile 'com.github.bumptech.glide:okhttp-integration:1.6.0-SNAPSHOT'
 }
 ```
 
@@ -71,12 +71,12 @@ Then change your dependencies to the snapshot version:
 <dependency>
   <groupId>com.github.bumptech.glide</groupId>
   <artifactId>glide</artifactId>
-  <version>3.8.0-SNAPSHOT</version>
+  <version>3.9.0-SNAPSHOT</version>
 </dependency>
 <dependency>
   <groupId>com.github.bumptech.glide</groupId>
   <artifactId>okhttp-integration</artifactId>
-  <version>1.5.0-SNAPSHOT</version>
+  <version>1.6.0-SNAPSHOT</version>
 </dependency>
 ```
 
