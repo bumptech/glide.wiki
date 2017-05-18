@@ -1,3 +1,6 @@
+### Glide V4
+For information on Glide v4, see [the documentation][4]. This wiki covers Glide v3 only.
+
 ### Report an issue
 To report an issue, [create a report][1] on Github, send an email to our [mailing list][2], or let us know in our irc channel: [irc.freenode.net#glide-library][3].
 
@@ -55,3 +58,4 @@ In addition to the new features introduced in the the 3.x version, Glide carries
 [1]: https://github.com/bumptech/glide/issues/new?body=**Glide%20Version/Integration%20library%20(if%20any)**:%0A**Device/Android%20Version**:%0A**Issue%20details/Repro%20steps**:%0A%0A**Glide%20load%20line**:%0A```%0AGlide.with(context)...%3B%0A```%0A%0A**Stack%20trace**:%0A```%0Apaste%20stack%20trace%20here%0A```
 [2]: https://groups.google.com/forum/#!forum/glidelibrary
 [3]: http://webchat.freenode.net/?channels=glide-library
+[4]: http://bumptech.github.io/glide/
