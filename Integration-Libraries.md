@@ -1,3 +1,8 @@
+### Glide V4
+For information on Glide v4, see [the documentation][14]. This wiki covers Glide v3 only.
+
+***
+
 # Introduction
 
 ## What are integration libraries?
@@ -218,3 +223,4 @@ When overriding default behaviour make sure your custom `GlideModule` is registe
 [11]: https://github.com/bumptech/glide/releases/download/v3.8.0/glide-volley-integration-1.5.0.jar
 [12]: https://github.com/bumptech/glide/releases/download/v3.8.0/glide-okhttp-integration-1.5.0.jar
 [13]: https://github.com/bumptech/glide/releases/download/v3.8.0/glide-okhttp3-integration-1.5.0.jar
+[14]: http://bumptech.github.io/glide/int/about.html
