@@ -1,3 +1,8 @@
+### Glide V4
+For information on Glide v4, see [the documentation][2]. This wiki covers Glide v3 only.
+
+***
+
 ## Default Transformations
 Glide includes two default transformations, fit center and center crop. For other types of transformations you may want to consider an [unaffiliated transformations library][1].
 
@@ -148,3 +153,4 @@ protected Bitmap transform(BitmapPool bitmapPool, Bitmap original, int width, in
 ```
 
 [1]: https://github.com/wasabeef/glide-transformations
+[2]: http://bumptech.github.io/glide/doc/transformations.html
