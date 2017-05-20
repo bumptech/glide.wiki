@@ -1,6 +1,8 @@
 ### Glide V4
 For information on Glide v4, see [the documentation][4]. This wiki covers Glide v3 only.
 
+***
+
 ### Report an issue
 To report an issue, [create a report][1] on Github, send an email to our [mailing list][2], or let us know in our irc channel: [irc.freenode.net#glide-library][3].
 
