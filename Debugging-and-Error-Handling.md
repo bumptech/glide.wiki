@@ -1,3 +1,8 @@
+### Glide V4
+For information on Glide v4, see [the documentation][1]. This wiki covers Glide v3 only.
+
+***
+
 Exceptions during loads in Glide are not logged by default, but Glide gives you two ways to view and/or respond to these exceptions.
 
 ## Debugging
@@ -81,3 +86,5 @@ adb shell setprop log.tag.RMRetriever VERBOSE
 adb shell setprop log.tag.StreamEncoder VERBOSE
 adb shell setprop log.tag.TransformationUtils VERBOSE
 ```
+
+[1]: http://bumptech.github.io/glide/doc/debugging.html
