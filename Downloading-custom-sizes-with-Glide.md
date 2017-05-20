@@ -1,3 +1,8 @@
+### Glide V4
+For information on Glide v4, see [the documentation][2]. This wiki covers Glide v3 only.
+
+***
+
 Glide's [ModelLoader](https://github.com/bumptech/glide/blob/master/library/src/main/java/com/bumptech/glide/load/model/ModelLoader.java) interface provides developers with the size of the view they are loading an image into and allows them to use that size to choose a url to download an appropriately sized version of the image. 
 
 Using appropriately sized image saves bandwidth, storage space on the device, and improves the performance of the app.
@@ -53,3 +58,4 @@ Glide.with(yourFragment)
 For another example of how to load a variety of image sizes using a custom ModelLoader, see Glide’s [Flickr sample app](https://github.com/bumptech/glide/blob/master/samples/flickr/src/main/java/com/bumptech/glide/samples/flickr/FlickrModelLoader.java) or Glide’s [Giphy sample app](https://github.com/bumptech/glide/blob/master/samples/giphy/src/main/java/com/bumptech/glide/samples/giphy/GiphyModelLoader.java).
 
 [1]: https://github.com/bumptech/glide/wiki/Configuration
+[2]: http://bumptech.github.io/glide/
