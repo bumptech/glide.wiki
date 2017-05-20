@@ -1,3 +1,8 @@
+### Glide V4
+For information on Glide v4, see [the documentation][19]. This wiki covers Glide v3 only.
+
+***
+
 # Why
 Glide re-uses resources to avoid unnecessary allocations. Dalvik (before Lollipop) has two basic modes for garbage collection, `GC_CONCURRENT` and `GC_FOR_ALLOC`. `GC_CONCURRENT` blocks the main thread twice for about 5ms for each collection. Since each operation is less than a single frame (16ms), `GC_CONCURRENT` tends not to cause your application to drop frames. In contrast, `GC_FOR_ALLOC` is a stop the world collection that can block the main thread for 125+ms. GC_FOR_ALLOC virtually always causes your application to drop multiple frames, resulting in visible stuttering, particularly while scrolling.
 
@@ -91,3 +96,4 @@ The most common causes of these issues are:
 [16]: http://bumptech.github.io/glide/javadocs/350/com/bumptech/glide/load/resource/bitmap/BitmapTransformation.html
 [17]: http://vardhan-justlikethat.blogspot.hu/2014/09/android-image-loading-libraries-picasso.html?showComment=1429294826669#c5507604261259603599
 [18]: https://github.com/bumptech/glide/wiki/Transformations#bitmap-re-use
+[19]: http://bumptech.github.io/glide/
