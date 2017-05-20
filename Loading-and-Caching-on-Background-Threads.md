@@ -1,3 +1,8 @@
+### Glide V4
+For information on Glide v4, see [the documentation][8]. This wiki covers Glide v3 only.
+
+***
+
 To make loading and interacting with media on background threads easier, Glide provides two APIs in addition to the normal ``Glide.with(fragment).load(url).into(view)`` API:
 
 * [``downloadOnly(int, int)``][2]
@@ -49,3 +54,4 @@ Although [``into(int, int)``][7] works well on background threads, note that you
 [5]: http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/load/engine/DiskCacheStrategy.html#SOURCE
 [6]: http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/request/FutureTarget.html
 [7]: http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/GenericRequestBuilder.html#into(int,%20int)
+[8]: http://bumptech.github.io/glide/
