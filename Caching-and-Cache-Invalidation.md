@@ -1,3 +1,8 @@
+### Glide V4
+For information on Glide v4, see [the documentation][16]. This wiki covers Glide v3 only.
+
+***
+
 Cache invalidation is a relatively complex topic and ideally you have to think about it as little as possible. The goal of this page is to give you a rough idea of how cache keys are generated in Glide and some hints as to how to make the cache work best for you.
 
 ## Cache Keys
@@ -93,3 +98,4 @@ If all else fails and you can neither change your identifier nor keep track of a
 [13]: http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/DrawableRequestBuilder.html#diskCacheStrategy(com.bumptech.glide.load.engine.DiskCacheStrategy)
 [14]: http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/load/engine/DiskCacheStrategy.html#NONE
 [15]: http://bumptech.github.io/glide/javadocs/350/com/bumptech/glide/load/engine/DiskCacheStrategy.html#RESULT
+[16]: http://bumptech.github.io/glide/
