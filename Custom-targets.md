@@ -1,3 +1,8 @@
+### Glide V4
+For information on Glide v4, see [the documentation][14]. This wiki covers Glide v3 only.
+
+***
+
 In addition to loading images, video stills, and animated GIFs into [Views](http://developer.android.com/reference/android/view/View.html), you can also load media into custom [Target](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/request/target/Target.html) implementations.
 
 ## [SimpleTarget](http://bumptech.github.io/glide/javadocs/latest/com/bumptech/glide/request/target/SimpleTarget.html)
@@ -213,3 +218,5 @@ recyclerView.setAdapter(new PaletteAdapter(getContext(), Glide.with(this), Array
 )));
 ```
 Notice that `Glide.with(this)` is passed to the adapter. If you implement it this way the same adapter could work anywhere within your app(s), be it Activity or Fragment and there's no dependency of constructor overloads needed to achieve that.
+
+[1]: http://bumptech.github.io/glide/doc/targets.html
