@@ -1,3 +1,8 @@
+### Glide V4
+For information on Glide v4, see [the documentation][5]. This wiki covers Glide v3 only.
+
+***
+
 ## About Snapshots
 For users who don't want to wait for the next version of Glide and are willing to live on the bleeding edge, we deploy snapshot versions of the library to [Sonatype's snapshot repo][2]. 
 
@@ -102,3 +107,4 @@ dependencies {
 [2]: https://oss.sonatype.org/content/repositories/snapshots/
 [3]: https://oss.sonatype.org/content/repositories/snapshots/com/github/bumptech/glide/
 [4]: http://stackoverflow.com/questions/7715321/how-to-download-snapshot-version-from-maven-snapshot-repository
+[5]: http://bumptech.github.io/glide/dev/snapshots.html
