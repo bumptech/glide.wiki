@@ -1,3 +1,8 @@
+### Glide V4
+For information on Glide v4, see [the documentation][14]. This wiki covers Glide v3 only.
+
+***
+
 # Lazy Configuration
 Starting in Glide 3.5, you can use the [`GlideModule`][1] interface to lazily configure Glide and register components like [`ModelLoaders`][2] automatically when the first Glide request is made.
 
@@ -188,3 +193,4 @@ builder.setDecodeFormat(DecodeFormat.ALWAYS_ARGB_8888);
 [11]: http://bumptech.github.io/glide/javadocs/350/com/bumptech/glide/load/engine/cache/DiskLruCacheWrapper.html
 [12]: http://bumptech.github.io/glide/javadocs/360/com/bumptech/glide/load/engine/cache/ExternalCacheDiskCacheFactory.html
 [13]: http://bumptech.github.io/glide/javadocs/360/com/bumptech/glide/load/engine/cache/DiskLruCacheFactory.html
+[14]: http://bumptech.github.io/glide/
