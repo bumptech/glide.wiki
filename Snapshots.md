@@ -25,7 +25,7 @@ repositories {
   jcenter()
   maven {
     name 'glide-snapshot'
-    url 'http://oss.sonatype.org/content/repositories/snapshots'
+    url 'https://oss.sonatype.org/content/repositories/snapshots'
   }
 }
 ```
@@ -106,5 +106,5 @@ dependencies {
 [1]: https://travis-ci.org/bumptech/glide
 [2]: https://oss.sonatype.org/content/repositories/snapshots/
 [3]: https://oss.sonatype.org/content/repositories/snapshots/com/github/bumptech/glide/
-[4]: http://stackoverflow.com/questions/7715321/how-to-download-snapshot-version-from-maven-snapshot-repository
-[5]: http://bumptech.github.io/glide/dev/snapshots.html
+[4]: https://stackoverflow.com/questions/7715321/how-to-download-snapshot-version-from-maven-snapshot-repository
+[5]: https://bumptech.github.io/glide/dev/snapshots.html
